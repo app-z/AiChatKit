@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kmp.ollamechat.chat.model.ChatMessageUi
 import com.kmp.ollamechat.chat.model.toChatMessageUi
+import com.kmp.ollamechat.domain.model.AiSource
 import com.kmp.ollamechat.domain.model.ChatRole
 import com.kmp.ollamechat.domain.model.StreamOllamaEvent
 import com.kmp.ollamechat.domain.usecase.LocalDbUseCase
@@ -133,6 +134,7 @@ class ChatViewModel(
 
         try {
             streamUseCase.sendPrompt(
+                aiSource = AiSource.CloudRu,
                 role = ChatRole.USER,
                 content = prompt,
                 modelName = modelNameFlow.value,

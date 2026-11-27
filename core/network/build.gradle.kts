@@ -1,8 +1,12 @@
+import com.codingfeline.buildkonfig.compiler.FieldSpec
+import java.util.Properties
+import kotlin.apply
+
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidMultiplatformLibrary)
     alias(libs.plugins.kotlinSerialization)
-
+    alias(libs.plugins.buildkonfig)
 }
 
 kotlin {
@@ -42,5 +46,32 @@ kotlin {
                 implementation(libs.ktor.client.darwin)
             }
         }
+
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.ktor.client.mock)
+        }
+    }
+}
+
+// BuildConfig
+buildkonfig {
+    packageName = "com.kmp.aichat"
+
+    val localProperties =
+        Properties().apply {
+            val propsFile = rootProject.file("local.properties")
+            if (propsFile.exists()) {
+                load(propsFile.inputStream())
+            }
+        }
+
+    defaultConfigs {
+        buildConfigField(
+            FieldSpec.Type.STRING,
+            "CLOUD_RU_API_KEY",
+            localProperties["CLOUD_RU_API_KEY"]?.toString(),
+        )
     }
 }

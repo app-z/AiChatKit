@@ -100,18 +100,3 @@ kotlin {
         }
     }
 }
-
-//ksp {
-//    arg("room.schemaLocation", "$projectDir/schemas")
-//}
-//
-//dependencies {
-//
-//    add("kspAndroid", libs.androidx.room.compiler)
-//
-//    // Для iOS-таргетов (оставьте те, которые объявлены у вас в kotlin { ... })
-//    add("kspIosArm64", libs.androidx.room.compiler)
-//    add("kspIosSimulatorArm64", libs.androidx.room.compiler)
-//
-//    androidRuntimeClasspath(libs.compose.uiTooling)
-//}

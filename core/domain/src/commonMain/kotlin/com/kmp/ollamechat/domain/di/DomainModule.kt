@@ -7,7 +7,7 @@ import org.koin.dsl.module
 
 val domainModule = module {
 
-    factory<StreamUseCase> { StreamUseCase(get()) }
+    factory<StreamUseCase> { StreamUseCase(get(), get()) }
 
     factory<LocalDbUseCase> {
         LocalDbUseCase(

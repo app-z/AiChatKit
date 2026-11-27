@@ -1,6 +1,6 @@
-package com.kmp.ollamechat.network.client.model
+package com.kmp.ollamechat.network.datasource.model
 
-import com.kmp.ollamechat.network.datasource.model.ChatMessageDto
+import com.kmp.ollamechat.network.client.model.OllamaOptions
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

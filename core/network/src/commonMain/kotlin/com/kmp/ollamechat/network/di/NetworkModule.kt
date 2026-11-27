@@ -1,9 +1,12 @@
 package com.kmp.ollamechat.network.di
 
+import com.kmp.ollamechat.domain.datasource.CloudRuRepository
 import com.kmp.ollamechat.domain.datasource.OllamaRepository
+import com.kmp.ollamechat.network.client.CloudRuStreamApiClient
 import com.kmp.ollamechat.network.client.OllamaModelClient
 import com.kmp.ollamechat.network.client.OllamaServerConfig
 import com.kmp.ollamechat.network.client.StreamOllamaClient
+import com.kmp.ollamechat.network.datasource.CloudRuDataSource
 import com.kmp.ollamechat.network.datasource.OllamaDataSource
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.HttpTimeout
@@ -54,4 +57,10 @@ val networkModule = module {
     single<StreamOllamaClient> { StreamOllamaClient(get(), get()) }
 
     single<OllamaModelClient> { OllamaModelClient(get()) }
+
+    single<CloudRuStreamApiClient> { CloudRuStreamApiClient(get()) }
+
+    single<CloudRuRepository> { CloudRuDataSource(get(), get()) }
+
+    single <CloudRuDataSource> { CloudRuDataSource( get(), get()) }
 }

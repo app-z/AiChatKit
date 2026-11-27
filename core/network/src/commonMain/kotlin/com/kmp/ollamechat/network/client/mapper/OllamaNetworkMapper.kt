@@ -10,7 +10,7 @@ internal fun OllamaMessage.toChatMessageDto(): ChatMessageDto {
     return ChatMessageDto(
         role = role, // "user", "assistant", "system"
         content = content,
-        thinking = thinking,
+//        thinking = thinking,
         imagePath = images
     )
 }
