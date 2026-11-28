@@ -1,10 +1,10 @@
-# OllameChat
+# AIChatKit
 
 ![App Screenshot](IMG_1.jpg)
 
 ## About the Project
 
-**OllamaChat** is a modern, privacy-focused chat interface designed to interact with local Large Language Models (LLMs) via the **Ollama** API. Built with **Kotlin Multiplatform (KMP)**, it delivers a high-performance, native-like experience on both Android and iOS.
+**ChatKit** is a modern, privacy-focused chat interface designed to interact with local Large Language Models (LLMs) via the **Ollama** API. Built with **Kotlin Multiplatform (KMP)**, it delivers a high-performance, native-like experience on both Android and iOS.
 
 ### Key Features
 
