@@ -3,13 +3,12 @@ package com.kmp.ollamechat.storages.database
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import com.kmp.ollamechat.domain.model.AiSource
 
-@Entity(tableName = "Models")
+@Entity(tableName = "Models", primaryKeys = ["aisource", "name"])
 data class ModelsEntity(
-//    @PrimaryKey(autoGenerate = true)
-//    @ColumnInfo("id") val id: Long = 0L,
 
-    @PrimaryKey
+    @ColumnInfo("aisource") val aiSource: AiSource,
     @ColumnInfo("name") val name: String,
     @ColumnInfo("model")  val model: String,
     @ColumnInfo("modified_at") val modifiedAt: String,

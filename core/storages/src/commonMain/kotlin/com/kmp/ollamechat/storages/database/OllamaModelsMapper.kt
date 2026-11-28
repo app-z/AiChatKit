@@ -4,7 +4,7 @@ import com.kmp.ollamechat.domain.model.AiModelInfo
 
 // Domain to Entity
 fun AiModelInfo.toEntity(id: Long = 0L): ModelsEntity = ModelsEntity(
-//    id = id,
+    aiSource = aiSource,
     name = name,
     model = model,
     modifiedAt = modifiedAt,
@@ -17,7 +17,7 @@ fun List<AiModelInfo>.toEntity(): List<ModelsEntity> = map {it.toEntity()}
 
 // Entity to Domain
 fun ModelsEntity.toDomain(): AiModelInfo = AiModelInfo(
-//    id = id,
+    aiSource = aiSource,
     name = name,
     model = model,
     modifiedAt = modifiedAt,

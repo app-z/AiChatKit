@@ -2,5 +2,5 @@ package com.kmp.ollamechat.domain.model
 
 enum class AiSource(val displayName: String) {
     Ollama("Ollama"),
-    CloudRu("Cluud.ru")
+    CloudRu("Cloud.ru")
 }

@@ -6,6 +6,7 @@ import com.kmp.ollamechat.domain.datasource.ModelsRepository
 import com.kmp.ollamechat.domain.model.ChatRole
 import com.kmp.ollamechat.domain.model.OllamaMessage
 import com.kmp.ollamechat.domain.model.AiModelInfo
+import com.kmp.ollamechat.domain.model.AiSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.Flow
@@ -66,8 +67,8 @@ class LocalDbUseCase(
         chatRepository.updateMessage(message)
     }
 
-    suspend fun getModelList(): List<AiModelInfo> = withContext(dispatchers.io) {
-        modelsRepository.getModelList()
+    suspend fun getModelList(source: AiSource): List<AiModelInfo> = withContext(dispatchers.io) {
+        modelsRepository.getModelList(source)
     }
 
     suspend fun updateModelList(models: List<AiModelInfo>) = withContext(dispatchers.io) {

@@ -86,8 +86,10 @@ class ChatViewModel(
 
     init {
         viewModelScope.launch {
-           localDbUseCase.getSelectedModel()?.let { model ->
-                _modelNameFlow.emit(model.name)
+            localDbUseCase.getSelectedModel()?.let { model ->
+                _modelNameFlow.emit(
+                    "${settingsUseCase.getCurrentAiSource()} : ${model.name}"
+                )
             }
         }
     }

@@ -6,6 +6,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Upsert
+import com.kmp.ollamechat.domain.model.AiSource
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -13,6 +14,9 @@ interface ModelDao {
 
     @Query("SELECT * FROM models")
     suspend fun getModels() : List<ModelsEntity>
+
+    @Query("SELECT * FROM models WHERE :source = aisource")
+    suspend fun getModels(source: AiSource) : List<ModelsEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertModels(models: List<ModelsEntity>)

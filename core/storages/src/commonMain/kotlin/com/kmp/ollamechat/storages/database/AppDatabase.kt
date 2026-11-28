@@ -8,7 +8,7 @@ import androidx.room.TypeConverters
 
 const val DB_Name = "MessagesDB"
 
-@Database(entities = [MessagesEntity::class, ModelsEntity::class], version = 19)
+@Database(entities = [MessagesEntity::class, ModelsEntity::class], version = 21)
 @ConstructedBy(AppDatabaseConstructor::class)
 @TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {

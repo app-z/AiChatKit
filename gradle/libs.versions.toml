@@ -20,7 +20,7 @@ kotlinxDatetime = "0.8.0"
 ksp = "2.3.12"
 timber = "5.0.1"
 
-material3 = "1.12.0-alpha03"
+material3 = "1.13.0-alpha01"
 
 koin = "4.2.2"
 

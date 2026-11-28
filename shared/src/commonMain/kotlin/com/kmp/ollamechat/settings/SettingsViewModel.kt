@@ -22,29 +22,36 @@ class SettingsViewModel(
 
     val ollamaModelsTagFlow = _ollamaModelsTagFlow.asStateFlow()
 
+    private val _selectedAiSource = MutableStateFlow(AiSource.Ollama)
+    val selectedAiSource = _selectedAiSource.asStateFlow()
+
     init {
+
+        _selectedAiSource.value = settingsUseCase.getCurrentAiSource()
+
 
         viewModelScope.launch {
 
-            if (localDbUseCase.getModelList().isEmpty()) {
-                requestOllamaModels()
+            if (localDbUseCase.getModelList(selectedAiSource.value).isEmpty()) {
+                requestOllamaModels(selectedAiSource.value)
             }
 
-            localDbUseCase.observeModelList().collect { ollamaModels ->
-                _ollamaModelsTagFlow.emit(UiState.Success(ollamaModels))
+            localDbUseCase.observeModelList().collect { aiModels ->
+                val currentModels = aiModels.filter { it.aiSource == selectedAiSource.value }
+                _ollamaModelsTagFlow.emit(UiState.Success(currentModels))
 
-                if (ollamaModels.isNotEmpty() && !ollamaModels.any { it.isSelected }) {
-                    localDbUseCase.selectModel(ollamaModels.first().name)
+                if (currentModels.isNotEmpty() && !currentModels.any { it.isSelected }) {
+                    localDbUseCase.selectModel(currentModels.first().name)
                 }
             }
         }
     }
 
-    fun requestOllamaModels() {
+    fun requestOllamaModels(source: AiSource) {
         viewModelScope.launch {
             _ollamaModelsTagFlow.emit(UiState.Loading)
 
-            val ollamaModelsTag = ollamaModelsUseCase.getModels(AiSource.Ollama)
+            val ollamaModelsTag = ollamaModelsUseCase.getModels(source)
             ollamaModelsTag.onSuccess { models ->
                 localDbUseCase.updateModelList(models)
             }
@@ -60,5 +67,10 @@ class SettingsViewModel(
         viewModelScope.launch {
             localDbUseCase.selectModel(model.model)
         }
+    }
+
+    fun setSelectedAiSource(source: AiSource) {
+        settingsUseCase.setCurrentAiSource(source)
+        _selectedAiSource.value = settingsUseCase.getCurrentAiSource()
     }
 }

@@ -4,6 +4,7 @@ import com.kmp.aichatkit.common.AppDispatchers
 import com.kmp.ollamechat.domain.datasource.CloudRuRepository
 import com.kmp.ollamechat.domain.model.ChatRequestMessage
 import com.kmp.ollamechat.domain.model.AiModelInfo
+import com.kmp.ollamechat.domain.model.AiSource
 import com.kmp.ollamechat.domain.model.StreamChatEvent
 import com.kmp.ollamechat.network.client.CLOUD_RU_CHAT_BASE_URL
 import com.kmp.ollamechat.network.client.CloudRuModelClient
@@ -48,6 +49,7 @@ class CloudRuDataSource(
             ).map { modelDtos ->
                 modelDtos.map { modelDto ->
                     AiModelInfo(
+                        aiSource = AiSource.CloudRu,
                         name = modelDto.id,
                         model = modelDto.id,
                         modifiedAt = formatCreatedTimestamp(modelDto.created),
