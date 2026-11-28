@@ -1,8 +1,7 @@
 package com.kmp.ollamechat.network.client
 
 import com.kmp.ollamechat.domain.model.OllamaMessage
-import com.kmp.ollamechat.domain.model.StreamOllamaEvent
-import com.kmp.ollamechat.network.client.model.OllamaChatChunk
+import com.kmp.ollamechat.domain.model.StreamChatEvent
 import io.ktor.client.*
 import io.ktor.client.engine.mock.*
 import io.ktor.http.*
@@ -10,7 +9,6 @@ import io.ktor.utils.io.*
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
-import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -47,9 +45,9 @@ class StreamOllamaClientTest {
             modelId = "test"
         ).toList()
 
-        val thinkingEvents = events.filterIsInstance<StreamOllamaEvent.Thinking>()
-        val tokenEvents = events.filterIsInstance<StreamOllamaEvent.Token>()
-        val doneEvents = events.filterIsInstance<StreamOllamaEvent.Done>()
+        val thinkingEvents = events.filterIsInstance<StreamChatEvent.Thinking>()
+        val tokenEvents = events.filterIsInstance<StreamChatEvent.Token>()
+        val doneEvents = events.filterIsInstance<StreamChatEvent.Done>()
 
         assertEquals(1, thinkingEvents.size)
         assertEquals("I am thinking", thinkingEvents.first().text)
@@ -77,7 +75,7 @@ class StreamOllamaClientTest {
             modelId = "test"
         ).toList()
 
-        val errorEvents = events.filterIsInstance<StreamOllamaEvent.Error>()
+        val errorEvents = events.filterIsInstance<StreamChatEvent.Error>()
         assertEquals(1, errorEvents.size)
         assertTrue(errorEvents.first().message.contains("500"))
     }
@@ -103,7 +101,7 @@ class StreamOllamaClientTest {
             modelId = "test"
         ).toList()
 
-        val errorEvents = events.filterIsInstance<StreamOllamaEvent.Error>()
+        val errorEvents = events.filterIsInstance<StreamChatEvent.Error>()
         assertTrue(errorEvents.isNotEmpty())
         assertTrue(errorEvents.first().message.contains("Failed to parse chunk"))
     }

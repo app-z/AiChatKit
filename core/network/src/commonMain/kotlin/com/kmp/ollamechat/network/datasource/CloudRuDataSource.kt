@@ -3,7 +3,7 @@ package com.kmp.ollamechat.network.datasource
 import com.kmp.ollamechat.common.AppDispatchers
 import com.kmp.ollamechat.domain.datasource.CloudRuRepository
 import com.kmp.ollamechat.domain.model.ChatRequestMessage
-import com.kmp.ollamechat.domain.model.StreamOllamaEvent
+import com.kmp.ollamechat.domain.model.StreamChatEvent
 import com.kmp.ollamechat.network.client.CloudRuStreamApiClient
 import com.kmp.ollamechat.network.datasource.model.CloudRuChatMessageDto
 import com.kmp.ollamechat.network.datasource.model.CloudRuChatRequestDto
@@ -17,7 +17,7 @@ class CloudRuDataSource(
     override fun sendPrompt(
         modelName: String,
         chatRequestMessages: List<ChatRequestMessage>
-    ): Flow<StreamOllamaEvent> {
+    ): Flow<StreamChatEvent> {
         return cloudRuStreamApiClient.sendChatMessageStreaming(
             request = CloudRuChatRequestDto(
                 model = modelName,

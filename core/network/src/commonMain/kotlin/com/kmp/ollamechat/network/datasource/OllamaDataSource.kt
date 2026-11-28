@@ -4,7 +4,7 @@ import com.kmp.ollamechat.common.AppDispatchers
 import com.kmp.ollamechat.domain.datasource.OllamaRepository
 import com.kmp.ollamechat.domain.model.OllamaMessage
 import com.kmp.ollamechat.domain.model.OllamaModel
-import com.kmp.ollamechat.domain.model.StreamOllamaEvent
+import com.kmp.ollamechat.domain.model.StreamChatEvent
 import com.kmp.ollamechat.network.client.OllamaModelClient
 import com.kmp.ollamechat.network.client.OllamaServerConfig
 import com.kmp.ollamechat.network.client.StreamOllamaClient
@@ -19,7 +19,7 @@ class OllamaDataSource(
     private val ollamaServerConfig: OllamaServerConfig,
     private val dispatchers: AppDispatchers
 ) : OllamaRepository {
-    override fun sendPrompt(ollamaMessages: List<OllamaMessage>, modelName: String): Flow<StreamOllamaEvent> {
+    override fun sendPrompt(ollamaMessages: List<OllamaMessage>, modelName: String): Flow<StreamChatEvent> {
             return streamOllamaClient.streamChat(
                 serverUrl = ollamaServerConfig.getServerUrl(),
                 ollamaMessages = ollamaMessages,

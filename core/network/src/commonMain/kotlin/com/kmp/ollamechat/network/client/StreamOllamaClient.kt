@@ -1,7 +1,7 @@
 package com.kmp.ollamechat.network.client
 
 import com.kmp.ollamechat.domain.model.OllamaMessage
-import com.kmp.ollamechat.domain.model.StreamOllamaEvent
+import com.kmp.ollamechat.domain.model.StreamChatEvent
 import com.kmp.ollamechat.network.client.mapper.toChatMessageDtoList
 import com.kmp.ollamechat.network.client.model.OllamaChatChunk
 import com.kmp.ollamechat.network.datasource.model.OllamaChatRequest
@@ -28,7 +28,7 @@ class StreamOllamaClient(
         serverUrl: String,
         ollamaMessages: List<OllamaMessage>,
         modelId: String,
-    ): Flow<StreamOllamaEvent> = flow {
+    ): Flow<StreamChatEvent> = flow {
         val cleanUrl = serverUrl.trimEnd('/')
 
         try {
@@ -46,7 +46,7 @@ class StreamOllamaClient(
                 if (!response.status.isSuccess()) {
                     val errorBody = runCatching { response.bodyAsText() }.getOrNull()
                     emit(
-                        StreamOllamaEvent.Error(
+                        StreamChatEvent.Error(
                             "HTTP ${response.status.value}: ${errorBody ?: response.status.description}"
                         )
                     )
@@ -63,41 +63,41 @@ class StreamOllamaClient(
                     val chunk = try {
                         json.decodeFromString<OllamaChatChunk>(line)
                     } catch (e: Exception) {
-                        emit(StreamOllamaEvent.Error("Failed to parse chunk: $line", e))
+                        emit(StreamChatEvent.Error("Failed to parse chunk: $line", e))
                         return@execute
                     }
 
                     if (chunk.error != null) {
-                        emit(StreamOllamaEvent.Error(chunk.error))
+                        emit(StreamChatEvent.Error(chunk.error))
                         return@execute
                     }
 
                     chunk.message?.thinking?.takeIf { it.isNotEmpty() }?.let {
-                        emit(StreamOllamaEvent.Thinking(it))
+                        emit(StreamChatEvent.Thinking(it))
                     }
 
                     chunk.message?.content?.takeIf { it.isNotEmpty() }?.let {
-                        emit(StreamOllamaEvent.Token(it))
+                        emit(StreamChatEvent.Token(it))
                     }
 
                     if (chunk.done) {
                         isDone = true
-                        emit(StreamOllamaEvent.Done(chunk.evalCount))
+                        emit(StreamChatEvent.Done(chunk.evalCount))
                         break
                     }
                 }
 
                 // Is connection broken ?
                 if (!isDone) {
-                    emit(StreamOllamaEvent.Error("Stream closed unexpectedly before completion"))
+                    emit(StreamChatEvent.Error("Stream closed unexpectedly before completion"))
                 }
             }
         } catch (ex: CancellationException) {
             throw ex
         } catch (ex: ResponseException) {
-            emit(StreamOllamaEvent.Error("HTTP ${ex.response.status.value}", ex))
+            emit(StreamChatEvent.Error("HTTP ${ex.response.status.value}", ex))
         } catch (ex: Exception) {
-            emit(StreamOllamaEvent.Error(ex.message ?: "Unknown error", ex))
+            emit(StreamChatEvent.Error(ex.message ?: "Unknown error", ex))
         }
     }
 }

@@ -3,7 +3,7 @@ package com.kmp.ollamechat.domain.usecase
 import com.kmp.ollamechat.domain.datasource.OllamaRepository
 import com.kmp.ollamechat.domain.model.OllamaModel
 import com.kmp.ollamechat.domain.model.OllamaMessage
-import com.kmp.ollamechat.domain.model.StreamOllamaEvent
+import com.kmp.ollamechat.domain.model.StreamChatEvent
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import kotlin.test.BeforeTest
@@ -59,7 +59,7 @@ class OllamaModelsUseCaseTest {
         }
 
         override fun sendPrompt(ollamaMessages: List<OllamaMessage>, modelName: String) = flowOf(
-            StreamOllamaEvent.Done(null)
+            StreamChatEvent.Done(null)
         )
     }
 }

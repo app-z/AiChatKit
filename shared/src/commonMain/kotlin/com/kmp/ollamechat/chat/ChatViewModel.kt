@@ -8,9 +8,9 @@ import com.kmp.ollamechat.chat.model.ChatMessageUi
 import com.kmp.ollamechat.chat.model.toChatMessageUi
 import com.kmp.ollamechat.domain.model.AiSource
 import com.kmp.ollamechat.domain.model.ChatRole
-import com.kmp.ollamechat.domain.model.StreamOllamaEvent
+import com.kmp.ollamechat.domain.model.StreamChatEvent
 import com.kmp.ollamechat.domain.usecase.LocalDbUseCase
-import com.kmp.ollamechat.domain.usecase.StreamUseCase
+import com.kmp.ollamechat.domain.usecase.ChatStreamUseCase
 import com.kmp.ollamechat.util.ChatImageStorage
 import com.kmp.ollamechat.util.Logger
 import com.kmp.ollamechat.util.TextSpeaker
@@ -38,7 +38,7 @@ import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.getString
 
 class ChatViewModel(
-    private val streamUseCase: StreamUseCase,
+    private val chatStreamUseCase: ChatStreamUseCase,
     private val localDbUseCase: LocalDbUseCase,
     private val chatImageStorage: ChatImageStorage,
     private val messageUpdateStrategy: MessageUpdateStrategy,
@@ -133,15 +133,15 @@ class ChatViewModel(
     ) {
 
         try {
-            streamUseCase.sendPrompt(
-                aiSource = AiSource.CloudRu,
+            chatStreamUseCase.sendPrompt(
+                aiSource = AiSource.Ollama,
                 role = ChatRole.USER,
                 content = prompt,
                 modelName = modelNameFlow.value,
                 imageBytes = file?.prepareImageForOllama()
             ).collect { event ->
                 when (event) {
-                    is StreamOllamaEvent.Token -> {
+                    is StreamChatEvent.Token -> {
 
                         messageUpdateStrategy.updateContent(
                             messageId = messageId,
@@ -149,7 +149,7 @@ class ChatViewModel(
                         )
                     }
 
-                    is StreamOllamaEvent.Thinking -> {
+                    is StreamChatEvent.Thinking -> {
 
                         messageUpdateStrategy.updateThinking(
                             messageId = messageId,
@@ -157,14 +157,14 @@ class ChatViewModel(
                         )
                     }
 
-                    is StreamOllamaEvent.Error -> {
+                    is StreamChatEvent.Error -> {
                         localDbUseCase.insertSystemMessage(
                             content = "Ошибка: ${event.message}"
                         )
                         Logger.d(event.message)
                     }
 
-                    is StreamOllamaEvent.Done -> Unit
+                    is StreamChatEvent.Done -> Unit
                 }
             }
         } finally {

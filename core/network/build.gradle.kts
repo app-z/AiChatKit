@@ -57,7 +57,7 @@ kotlin {
 
 // BuildConfig
 buildkonfig {
-    packageName = "com.kmp.aichat"
+    packageName = "com.kmp.aichatkit"
 
     val localProperties =
         Properties().apply {

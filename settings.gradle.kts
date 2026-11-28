@@ -1,4 +1,4 @@
-rootProject.name = "AiChat"
+rootProject.name = "AiChatKit"
 
 pluginManagement {
     repositories {

@@ -1,7 +1,7 @@
 package com.kmp.ollamechat.network.client
 
 import com.kmp.aichat.BuildKonfig
-import com.kmp.ollamechat.domain.model.StreamOllamaEvent
+import com.kmp.ollamechat.domain.model.StreamChatEvent
 import com.kmp.ollamechat.network.datasource.model.CloudRuChatRequestDto
 import com.kmp.ollamechat.network.datasource.model.StreamChatResponseDto
 import io.ktor.client.HttpClient
@@ -29,7 +29,7 @@ class CloudRuStreamApiClient(
     fun sendChatMessageStreaming(
         serverUrl: String = CLOUD_RU_CHAT_BASE_URL,
         request: CloudRuChatRequestDto
-    ): Flow<StreamOllamaEvent> = flow {
+    ): Flow<StreamChatEvent> = flow {
         val apiKey = apiKeyProvider()
 
         val response = httpClient.post(serverUrl) {
@@ -47,32 +47,32 @@ class CloudRuStreamApiClient(
             if (line.startsWith("data: ")) {
                 val jsonChunk = line.removePrefix("data: ")
                 if (jsonChunk == "[DONE]") {
-                    emit(StreamOllamaEvent.Done(-1))
+                    emit(StreamChatEvent.Done(-1))
                     return@flow
                 }
 
                 val delta = parseDelta(jsonChunk)
                 if (delta != null) {
                     emit(delta)
-                    if (delta is StreamOllamaEvent.Done) {
+                    if (delta is StreamChatEvent.Done) {
                         return@flow
                     }
                 }
             }
         }
-        emit(StreamOllamaEvent.Done(-1))
+        emit(StreamChatEvent.Done(-1))
 
 
     }
 
     private val json = Json { ignoreUnknownKeys = true }
 
-    fun parseDelta(raw: String): StreamOllamaEvent? {
+    fun parseDelta(raw: String): StreamChatEvent? {
         val cleanJson = raw.removePrefix("data: ").trim()
         if (cleanJson.isEmpty()) return null
 
         if (cleanJson == "[DONE]") {
-            return StreamOllamaEvent.Done(-1)
+            return StreamChatEvent.Done(-1)
         }
 
         return try {
@@ -80,21 +80,21 @@ class CloudRuStreamApiClient(
 
             val choice = response.choices.firstOrNull()
             if (choice == null && response.usage != null) {
-                return StreamOllamaEvent.Done(response.usage.completionTokens ?: -1)
+                return StreamChatEvent.Done(response.usage.completionTokens ?: -1)
             }
 
             response.choices.firstOrNull()?.finishReason?.let {
-                return StreamOllamaEvent.Done(response.usage?.completionTokens)
+                return StreamChatEvent.Done(response.usage?.completionTokens)
             }
 
             val msg = response.choices.firstOrNull()?.delta
 
             msg?.reasoningContent?.takeIf { it.isNotEmpty() }?.let {
-                return StreamOllamaEvent.Thinking(it)
+                return StreamChatEvent.Thinking(it)
             }
 
             msg?.content?.takeIf { it.isNotEmpty() }?.let {
-                return StreamOllamaEvent.Token(it)
+                return StreamChatEvent.Token(it)
             }
 
             null
@@ -103,7 +103,7 @@ class CloudRuStreamApiClient(
             if(ex is CancellationException) throw ex
             else {
                 println("Parse error: ${ex.message} for JSON: $cleanJson")
-                return StreamOllamaEvent.Error(
+                return StreamChatEvent.Error(
                     "Parse error: ${ex.message} for JSON: $cleanJson",
                     ex
                 )
