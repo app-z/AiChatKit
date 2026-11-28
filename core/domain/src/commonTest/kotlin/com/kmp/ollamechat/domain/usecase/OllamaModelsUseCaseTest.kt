@@ -1,7 +1,7 @@
 package com.kmp.ollamechat.domain.usecase
 
 import com.kmp.ollamechat.domain.datasource.OllamaRepository
-import com.kmp.ollamechat.domain.model.OllamaModel
+import com.kmp.ollamechat.domain.model.AiModelInfo
 import com.kmp.ollamechat.domain.model.OllamaMessage
 import com.kmp.ollamechat.domain.model.StreamChatEvent
 import kotlinx.coroutines.flow.flowOf
@@ -25,8 +25,8 @@ class OllamaModelsUseCaseTest {
     @Test
     fun `getOllamaModels returns models from repository`() = runTest {
         val expectedModels = listOf(
-            OllamaModel(name = "Model 1", model = "model1", size = 100L, digest = "d1", modifiedAt = "2023-01-01"),
-            OllamaModel(name = "Model 2", model = "model2", size = 200L, digest = "d2", modifiedAt = "2023-01-02")
+            AiModelInfo(name = "Model 1", model = "model1", size = 100L, digest = "d1", modifiedAt = "2023-01-01"),
+            AiModelInfo(name = "Model 2", model = "model2", size = 200L, digest = "d2", modifiedAt = "2023-01-02")
         )
         fakeRepository.models = expectedModels
 
@@ -47,10 +47,10 @@ class OllamaModelsUseCaseTest {
     }
 
     private class FakeOllamaRepository : OllamaRepository {
-        var models: List<OllamaModel> = emptyList()
+        var models: List<AiModelInfo> = emptyList()
         var shouldFail: Boolean = false
 
-        override suspend fun getModels(): Result<List<OllamaModel>> {
+        override suspend fun getModels(): Result<List<AiModelInfo>> {
             return if (shouldFail) {
                 Result.failure(Exception("Repository error"))
             } else {

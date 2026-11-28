@@ -25,6 +25,7 @@ kotlin {
             implementation(libs.kotlinx.serialization.core)
         }
         androidMain.dependencies {
+            implementation(libs.timber)
         }
         iosMain.dependencies {
         }

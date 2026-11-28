@@ -33,6 +33,7 @@ kotlin {
                 implementation(libs.timber)
 
                 implementation(libs.kotlinx.serialization.core)
+                implementation(libs.kotlinx.datetime)
 
                 // Move Model to separate module!
                 implementation(project(":core:domain"))

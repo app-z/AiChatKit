@@ -1,10 +1,10 @@
 package com.kmp.ollamechat.settings
 
-import aichat.shared.generated.resources.Res.string
-import aichat.shared.generated.resources.models
-import aichat.shared.generated.resources.settings
-import aichat.shared.generated.resources.unknown_error
-import aichat.shared.generated.resources.update_models
+import aichatkit.shared.generated.resources.Res
+import aichatkit.shared.generated.resources.models
+import aichatkit.shared.generated.resources.settings
+import aichatkit.shared.generated.resources.unknown_error
+import aichatkit.shared.generated.resources.update_models
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -49,7 +49,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.kmp.ollamechat.domain.model.OllamaModel
+import com.kmp.ollamechat.domain.model.AiModelInfo
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -64,7 +64,7 @@ fun SettingsScreen(
 
     val snackbarHostState = remember { SnackbarHostState() }
 
-    val unknownError = stringResource(string.unknown_error)
+    val unknownError = stringResource(Res.string.unknown_error)
 
     LaunchedEffect(state) {
         val errorState = state as? UiState.Error ?: return@LaunchedEffect
@@ -83,7 +83,7 @@ fun SettingsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(string.settings)) },
+                title = { Text(stringResource(Res.string.settings)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
@@ -102,7 +102,7 @@ fun SettingsScreen(
                         viewModel.requestOllamaModels()
 
                     }) {
-                    Text(text = stringResource(string.update_models))
+                    Text(text = stringResource(Res.string.update_models))
                 }
             }
         },
@@ -137,14 +137,14 @@ fun SettingsScreen(
                         )
                         Spacer(Modifier.padding(8.dp))
                         Button(onClick = { viewModel.requestOllamaModels() }) {
-                            Text(stringResource(string.update_models))
+                            Text(stringResource(Res.string.update_models))
                         }
                     }
                 }
 
                 is UiState.Success -> {
                     ModelListScreen(
-                        (state as UiState.Success).ollamaModel,
+                        (state as UiState.Success).aiModelInfo,
                         listState,
                         onModelClick = { model ->
                             viewModel.onModelUpdateClick(model)
@@ -158,13 +158,14 @@ fun SettingsScreen(
 
 @Composable
 fun ModelListScreen(
-    itemsModels: List<OllamaModel>,
+    itemsModels: List<AiModelInfo>,
     listState: LazyListState,
-    onModelClick: (model: OllamaModel) -> Unit
+    onModelClick: (model: AiModelInfo) -> Unit
 ) {
 
     Column {
-        Text(modifier = Modifier.padding(start = 24.dp, top = 12.dp), text = stringResource(string.models))
+        Text(modifier = Modifier.padding(start = 24.dp, top = 12.dp),
+            text = stringResource(Res.string.models))
 
         LazyColumn(
             modifier = Modifier.padding(12.dp),
@@ -193,7 +194,7 @@ fun ModelListScreen(
 @Composable
 fun ModelItem(
     modifier: Modifier,
-    model: OllamaModel,
+    model: AiModelInfo,
     onModelClick: () -> Unit
 ) {
     Row(
@@ -238,7 +239,7 @@ fun ModelListScreenPreview() {
 
     ModelListScreen(
         itemsModels = listOf(
-            OllamaModel(
+            AiModelInfo(
             name = "ddfsfs",
             model = "m1",
             size = 100,
@@ -246,7 +247,7 @@ fun ModelListScreenPreview() {
             modifiedAt = "",
             isSelected = false
         ),
-            OllamaModel(
+            AiModelInfo(
                 name = "ddfsfs1",
                 model = "m2",
                 size = 1000,

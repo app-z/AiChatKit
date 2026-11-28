@@ -1,4 +1,4 @@
-package com.kmp.ollamechat.util
+package com.kmp.aichatkit
 
 import timber.log.Timber
 

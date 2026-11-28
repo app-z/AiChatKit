@@ -1,14 +1,14 @@
 package com.kmp.ollamechat.network.datasource
 
-import com.kmp.ollamechat.common.AppDispatchers
+import com.kmp.aichatkit.common.AppDispatchers
 import com.kmp.ollamechat.domain.datasource.OllamaRepository
 import com.kmp.ollamechat.domain.model.OllamaMessage
-import com.kmp.ollamechat.domain.model.OllamaModel
+import com.kmp.ollamechat.domain.model.AiModelInfo
 import com.kmp.ollamechat.domain.model.StreamChatEvent
 import com.kmp.ollamechat.network.client.OllamaModelClient
 import com.kmp.ollamechat.network.client.OllamaServerConfig
 import com.kmp.ollamechat.network.client.StreamOllamaClient
-import com.kmp.ollamechat.network.client.mapper.toOllamaModel
+import com.kmp.ollamechat.network.client.mapper.toAiModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
@@ -27,11 +27,11 @@ class OllamaDataSource(
             ).flowOn(dispatchers.io)
     }
 
-    override suspend fun getModels(): Result<List<OllamaModel>> {
+    override suspend fun getModels(): Result<List<AiModelInfo>> {
         return withContext(dispatchers.io) {
             ollamaModelClient.getModelsTag(
                 ollamaServerConfig.getServerUrl()
-            ).map { dto -> dto.map { it.toOllamaModel() } }
+            ).map { dto -> dto.map { it.toAiModel() } }
         }
     }
 }

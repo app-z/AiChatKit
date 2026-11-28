@@ -2,6 +2,7 @@ package com.kmp.ollamechat.network.di
 
 import com.kmp.ollamechat.domain.datasource.CloudRuRepository
 import com.kmp.ollamechat.domain.datasource.OllamaRepository
+import com.kmp.ollamechat.network.client.CloudRuModelClient
 import com.kmp.ollamechat.network.client.CloudRuStreamApiClient
 import com.kmp.ollamechat.network.client.OllamaModelClient
 import com.kmp.ollamechat.network.client.OllamaServerConfig
@@ -60,7 +61,21 @@ val networkModule = module {
 
     single<CloudRuStreamApiClient> { CloudRuStreamApiClient(get()) }
 
-    single<CloudRuRepository> { CloudRuDataSource(get(), get()) }
+    single<CloudRuRepository> {
+        CloudRuDataSource(
+            get(),
+            get(),
+            get()
+        )
+    }
 
-    single <CloudRuDataSource> { CloudRuDataSource( get(), get()) }
+    single<CloudRuDataSource> {
+        CloudRuDataSource(
+            get(),
+            get(),
+            get()
+        )
+    }
+
+    single<CloudRuModelClient> { CloudRuModelClient(get()) }
 }

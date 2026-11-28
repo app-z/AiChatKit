@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
-class ChatDataSource(
+class ChatDataSourceDb(
     private val messagesDao: MessagesDao
 ) : ChatRepository {
     override suspend fun getMessages(): List<OllamaMessage> {

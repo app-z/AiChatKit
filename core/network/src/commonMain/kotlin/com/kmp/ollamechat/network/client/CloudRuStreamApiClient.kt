@@ -1,6 +1,7 @@
 package com.kmp.ollamechat.network.client
 
-import com.kmp.aichat.BuildKonfig
+import com.kmp.aichatkit.BuildKonfig
+import com.kmp.aichatkit.Logger
 import com.kmp.ollamechat.domain.model.StreamChatEvent
 import com.kmp.ollamechat.network.datasource.model.CloudRuChatRequestDto
 import com.kmp.ollamechat.network.datasource.model.StreamChatResponseDto
@@ -18,7 +19,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.serialization.json.Json
 
-const val CLOUD_RU_CHAT_BASE_URL = "https://foundation-models.api.cloud.ru/v1/chat/completions"
+const val CLOUD_RU_CHAT_BASE_URL = "https://foundation-models.api.cloud.ru"
 
 
 class CloudRuStreamApiClient(
@@ -32,7 +33,7 @@ class CloudRuStreamApiClient(
     ): Flow<StreamChatEvent> = flow {
         val apiKey = apiKeyProvider()
 
-        val response = httpClient.post(serverUrl) {
+        val response = httpClient.post("$serverUrl/v1/chat/completions") {
             header("Authorization", "Bearer $apiKey")
             contentType(ContentType.Application.Json)
             accept(ContentType.Text.EventStream)
@@ -61,8 +62,6 @@ class CloudRuStreamApiClient(
             }
         }
         emit(StreamChatEvent.Done(-1))
-
-
     }
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -102,7 +101,7 @@ class CloudRuStreamApiClient(
         } catch (ex: Exception) {
             if(ex is CancellationException) throw ex
             else {
-                println("Parse error: ${ex.message} for JSON: $cleanJson")
+                Logger.d("Parse error: ${ex.message} for JSON: $cleanJson")
                 return StreamChatEvent.Error(
                     "Parse error: ${ex.message} for JSON: $cleanJson",
                     ex

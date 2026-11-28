@@ -1,9 +1,9 @@
 package com.kmp.ollamechat.storages.database
 
-import com.kmp.ollamechat.domain.model.OllamaModel
+import com.kmp.ollamechat.domain.model.AiModelInfo
 
 // Domain to Entity
-fun OllamaModel.toEntity(id: Long = 0L): ModelsEntity = ModelsEntity(
+fun AiModelInfo.toEntity(id: Long = 0L): ModelsEntity = ModelsEntity(
 //    id = id,
     name = name,
     model = model,
@@ -13,10 +13,10 @@ fun OllamaModel.toEntity(id: Long = 0L): ModelsEntity = ModelsEntity(
     isSelected = isSelected
 )
 
-fun List<OllamaModel>.toEntity(): List<ModelsEntity> = map {it.toEntity()}
+fun List<AiModelInfo>.toEntity(): List<ModelsEntity> = map {it.toEntity()}
 
 // Entity to Domain
-fun ModelsEntity.toDomain(): OllamaModel = OllamaModel(
+fun ModelsEntity.toDomain(): AiModelInfo = AiModelInfo(
 //    id = id,
     name = name,
     model = model,
@@ -27,4 +27,4 @@ fun ModelsEntity.toDomain(): OllamaModel = OllamaModel(
 )
 
 // List Entity to List Domain
-fun List<ModelsEntity>.toDomain(): List<OllamaModel> = map { it.toDomain() }
+fun List<ModelsEntity>.toDomain(): List<AiModelInfo> = map { it.toDomain() }

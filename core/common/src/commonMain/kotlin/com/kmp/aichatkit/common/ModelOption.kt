@@ -1,6 +1,6 @@
 package com.kmp.ollamechat.common
 
-data class ModelOption(
+data class ModelOpion(
     val displayName: String,
     val id: String
 )

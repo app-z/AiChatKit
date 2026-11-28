@@ -1,9 +1,10 @@
 package com.kmp.ollamechat.chat
 
-import aichat.shared.generated.resources.Res
-import aichat.shared.generated.resources.describe_picture
+import aichatkit.shared.generated.resources.Res
+import aichatkit.shared.generated.resources.describe_picture
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.kmp.aichatkit.Logger
 import com.kmp.ollamechat.chat.model.ChatMessageUi
 import com.kmp.ollamechat.chat.model.toChatMessageUi
 import com.kmp.ollamechat.domain.model.AiSource
@@ -12,7 +13,6 @@ import com.kmp.ollamechat.domain.model.StreamChatEvent
 import com.kmp.ollamechat.domain.usecase.LocalDbUseCase
 import com.kmp.ollamechat.domain.usecase.ChatStreamUseCase
 import com.kmp.ollamechat.util.ChatImageStorage
-import com.kmp.ollamechat.util.Logger
 import com.kmp.ollamechat.util.TextSpeaker
 import io.github.vinceglb.filekit.FileKit
 import io.github.vinceglb.filekit.ImageFormat

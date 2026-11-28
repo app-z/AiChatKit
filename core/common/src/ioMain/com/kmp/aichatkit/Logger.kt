@@ -1,4 +1,4 @@
-package com.kmp.ollamechat.util
+package com.kmp.aichatkit
 
 actual object Logger {
     actual fun d(message: String) {

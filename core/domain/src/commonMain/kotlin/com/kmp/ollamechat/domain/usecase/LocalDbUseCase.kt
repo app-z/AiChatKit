@@ -1,11 +1,11 @@
 package com.kmp.ollamechat.domain.usecase
 
-import com.kmp.ollamechat.common.AppDispatchers
+import com.kmp.aichatkit.common.AppDispatchers
 import com.kmp.ollamechat.domain.datasource.ChatRepository
 import com.kmp.ollamechat.domain.datasource.ModelsRepository
 import com.kmp.ollamechat.domain.model.ChatRole
 import com.kmp.ollamechat.domain.model.OllamaMessage
-import com.kmp.ollamechat.domain.model.OllamaModel
+import com.kmp.ollamechat.domain.model.AiModelInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.Flow
@@ -66,15 +66,15 @@ class LocalDbUseCase(
         chatRepository.updateMessage(message)
     }
 
-    suspend fun getModelList(): List<OllamaModel> = withContext(dispatchers.io) {
+    suspend fun getModelList(): List<AiModelInfo> = withContext(dispatchers.io) {
         modelsRepository.getModelList()
     }
 
-    suspend fun updateModelList(models: List<OllamaModel>) = withContext(dispatchers.io) {
+    suspend fun updateModelList(models: List<AiModelInfo>) = withContext(dispatchers.io) {
         modelsRepository.updateModelList(models = models)
     }
 
-    fun observeModelList(): Flow<List<OllamaModel>> =
+    fun observeModelList(): Flow<List<AiModelInfo>> =
         modelsRepository.observeModelList().flowOn(dispatchers.io)
 
     suspend fun selectModel(modelName: String) = withContext(dispatchers.io) {

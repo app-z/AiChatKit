@@ -1,4 +1,4 @@
-package com.kmp.ollamechat.util
+package com.kmp.aichatkit
 
 /**
  * KMP Logger abstraction to allow using Timber on Android and print on iOS/others

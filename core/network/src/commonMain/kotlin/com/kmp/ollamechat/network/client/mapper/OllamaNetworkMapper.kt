@@ -1,8 +1,8 @@
 package com.kmp.ollamechat.network.client.mapper
 
 import com.kmp.ollamechat.domain.model.OllamaMessage
-import com.kmp.ollamechat.domain.model.OllamaModel
-import com.kmp.ollamechat.network.client.model.OllamaModelDto
+import com.kmp.ollamechat.domain.model.AiModelInfo
+import com.kmp.ollamechat.domain.model.OllamaModelDto
 import com.kmp.ollamechat.network.datasource.model.ChatMessageDto
 
 
@@ -20,8 +20,8 @@ internal fun List<OllamaMessage>.toChatMessageDtoList(): List<ChatMessageDto> {
 }
 
 
-fun OllamaModelDto.toOllamaModel(): OllamaModel {
-    return OllamaModel(
+fun OllamaModelDto.toAiModel(): AiModelInfo {
+    return AiModelInfo(
         name = name,
         model = model,
         size = size,
@@ -30,7 +30,7 @@ fun OllamaModelDto.toOllamaModel(): OllamaModel {
     )
 }
 
-fun OllamaModel.toOllamaModelDto(): OllamaModelDto {
+fun AiModelInfo.toOllamaModelDto(): OllamaModelDto {
     return OllamaModelDto(
         name = name,
         model = model,

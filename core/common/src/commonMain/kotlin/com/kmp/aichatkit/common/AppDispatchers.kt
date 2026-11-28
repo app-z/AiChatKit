@@ -1,4 +1,4 @@
-package com.kmp.ollamechat.common
+package com.kmp.aichatkit.common
 
 
 import kotlinx.coroutines.CoroutineDispatcher

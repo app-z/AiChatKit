@@ -1,7 +1,7 @@
 package com.kmp.ollamechat.network.client
 
-import com.kmp.ollamechat.network.client.model.OllamaModelDto
-import com.kmp.ollamechat.network.client.model.OllamaTagsResponseDto
+import com.kmp.ollamechat.domain.model.OllamaModelDto
+import com.kmp.ollamechat.domain.model.OllamaTagsResponseDto
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
@@ -9,6 +9,7 @@ import io.ktor.client.statement.HttpResponse
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import io.ktor.http.isSuccess
+import kotlinx.coroutines.CancellationException
 import kotlinx.io.IOException
 
 class OllamaModelClient(
@@ -24,8 +25,9 @@ class OllamaModelClient(
             } else {
                 Result.failure(IOException("Ollama returned ${response.status}"))
             }
-        } catch (e: Exception) {
-            Result.failure(e) //Net error, and other
+        } catch (ex: Exception) {
+            if (ex is CancellationException) throw ex
+            Result.failure(ex) //Net error, and other
         }
     }
 }

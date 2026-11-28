@@ -5,7 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import coil3.ImageLoader
 import coil3.compose.setSingletonImageLoaderFactory
-import com.kmp.ollamechat.common.di.commonModule
+import com.kmp.aichatkit.common.di.commonModule
 import com.kmp.ollamechat.network.di.networkModule
 import com.kmp.ollamechat.storages.di.commonDatabaseModule
 import com.kmp.ollamechat.storages.di.storageModule

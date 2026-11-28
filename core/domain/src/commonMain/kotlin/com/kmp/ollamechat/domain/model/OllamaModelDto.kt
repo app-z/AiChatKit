@@ -1,4 +1,4 @@
-package com.kmp.ollamechat.network.client.model
+package com.kmp.ollamechat.domain.model
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

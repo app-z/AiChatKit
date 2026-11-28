@@ -1,6 +1,6 @@
 package com.kmp.ollamechat.domain.model
 
-data class OllamaModel(
+data class AiModelInfo(
 //    val id: Long = 0L,
     val name: String,
     val model: String,

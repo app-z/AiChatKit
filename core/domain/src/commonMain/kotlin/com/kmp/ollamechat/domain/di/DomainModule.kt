@@ -22,7 +22,9 @@ val domainModule = module {
         )
     }
 
-    factory<OllamaModelsUseCase> { OllamaModelsUseCase(get()) }
+    factory<OllamaModelsUseCase> {
+        OllamaModelsUseCase(get(), get())
+    }
 
 
     // Strategies

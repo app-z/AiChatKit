@@ -2,10 +2,11 @@ package com.kmp.ollamechat.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.kmp.ollamechat.domain.model.OllamaModel
+import com.kmp.aichatkit.Logger
+import com.kmp.ollamechat.domain.model.AiModelInfo
+import com.kmp.ollamechat.domain.model.AiSource
 import com.kmp.ollamechat.domain.usecase.LocalDbUseCase
 import com.kmp.ollamechat.domain.usecase.OllamaModelsUseCase
-import com.kmp.ollamechat.util.Logger
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -41,7 +42,7 @@ class SettingsViewModel(
         viewModelScope.launch {
             _ollamaModelsTagFlow.emit(UiState.Loading)
 
-            val ollamaModelsTag = ollamaModelsUseCase.getOllamaModels()
+            val ollamaModelsTag = ollamaModelsUseCase.getModels(AiSource.Ollama)
             ollamaModelsTag.onSuccess { models ->
                 localDbUseCase.updateModelList(models)
             }
@@ -52,7 +53,7 @@ class SettingsViewModel(
         }
     }
 
-    fun onModelUpdateClick(model: OllamaModel) {
+    fun onModelUpdateClick(model: AiModelInfo) {
         Logger.d(model.model)
         viewModelScope.launch {
             localDbUseCase.selectModel(model.model)
