@@ -1,7 +1,9 @@
 package com.kmp.ollamechat.domain.usecase
 
+import com.kmp.ollamechat.domain.datasource.CloudRuRepository
 import com.kmp.ollamechat.domain.datasource.OllamaRepository
 import com.kmp.ollamechat.domain.model.AiModelInfo
+import com.kmp.ollamechat.domain.model.AiSource
 import com.kmp.ollamechat.domain.model.OllamaMessage
 import com.kmp.ollamechat.domain.model.StreamChatEvent
 import kotlinx.coroutines.flow.flowOf
@@ -14,12 +16,14 @@ import kotlin.test.assertTrue
 class OllamaModelsUseCaseTest {
 
     private lateinit var useCase: OllamaModelsUseCase
-    private lateinit var fakeRepository: FakeOllamaRepository
+    private lateinit var fakeOllamaRepository: FakeOllamaRepository
+    private lateinit var fakeCloudRuRepository: FakeCloudRuRepository
 
     @BeforeTest
     fun setup() {
-        fakeRepository = FakeOllamaRepository()
-        useCase = OllamaModelsUseCase(fakeRepository)
+        fakeOllamaRepository = FakeOllamaRepository()
+        fakeCloudRuRepository = FakeCloudRuRepository()
+        useCase = OllamaModelsUseCase(fakeOllamaRepository, fakeCloudRuRepository)
     }
 
     @Test
@@ -28,9 +32,21 @@ class OllamaModelsUseCaseTest {
             AiModelInfo(name = "Model 1", model = "model1", size = 100L, digest = "d1", modifiedAt = "2023-01-01"),
             AiModelInfo(name = "Model 2", model = "model2", size = 200L, digest = "d2", modifiedAt = "2023-01-02")
         )
-        fakeRepository.models = expectedModels
+        fakeOllamaRepository.models = expectedModels
 
-        val result = useCase.getOllamaModels()
+        val result = useCase.getModels(AiSource.Ollama)
+
+        assertEquals(Result.success(expectedModels), result)
+    }
+
+    @Test
+    fun `getCloudRuModels returns models from repository`() = runTest {
+        val expectedModels = listOf(
+            AiModelInfo(name = "Cloud Model 1", model = "cloud1", size = 150L, digest = "c1", modifiedAt = "2023-01-03"),
+        )
+        fakeCloudRuRepository.models = expectedModels
+
+        val result = useCase.getModels(AiSource.CloudRu)
 
         assertEquals(Result.success(expectedModels), result)
     }
@@ -38,9 +54,9 @@ class OllamaModelsUseCaseTest {
     @Test
     fun `getOllamaModels returns error when repository fails`() = runTest {
         val exception = Exception("Repository error")
-        fakeRepository.shouldFail = true
+        fakeOllamaRepository.shouldFail = true
 
-        val result = useCase.getOllamaModels()
+        val result = useCase.getModels(AiSource.Ollama)
 
         assertTrue(result.isFailure)
         assertEquals(exception.message, result.exceptionOrNull()?.message)
@@ -59,6 +75,23 @@ class OllamaModelsUseCaseTest {
         }
 
         override fun sendPrompt(ollamaMessages: List<OllamaMessage>, modelName: String) = flowOf(
+            StreamChatEvent.Done(null)
+        )
+    }
+
+    private class FakeCloudRuRepository : CloudRuRepository {
+        var models: List<AiModelInfo> = emptyList()
+        var shouldFail: Boolean = false
+
+        override suspend fun getModels(): Result<List<AiModelInfo>> {
+            return if (shouldFail) {
+                Result.failure(Exception("Repository error"))
+            } else {
+                Result.success(models)
+            }
+        }
+
+        override fun sendPrompt(modelName: String, chatRequestMessages: List<com.kmp.ollamechat.domain.model.ChatRequestMessage>) = flowOf(
             StreamChatEvent.Done(null)
         )
     }

@@ -1,4 +1,4 @@
-package com.kmp.ollamechat.storages.settings
+package com.kmp.aichatkit
 
 import kotlin.time.Duration.Companion.milliseconds
 

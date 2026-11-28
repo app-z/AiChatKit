@@ -7,13 +7,15 @@ import com.kmp.ollamechat.domain.model.AiModelInfo
 import com.kmp.ollamechat.domain.model.AiSource
 import com.kmp.ollamechat.domain.usecase.LocalDbUseCase
 import com.kmp.ollamechat.domain.usecase.OllamaModelsUseCase
+import com.kmp.ollamechat.domain.usecase.SettingsUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 class SettingsViewModel(
     private val ollamaModelsUseCase: OllamaModelsUseCase,
-    private val localDbUseCase: LocalDbUseCase
+    private val localDbUseCase: LocalDbUseCase,
+    private val settingsUseCase: SettingsUseCase
 ) : ViewModel() {
 
     private val _ollamaModelsTagFlow = MutableStateFlow<UiState>(UiState.Loading)

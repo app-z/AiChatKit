@@ -4,7 +4,7 @@ import com.kmp.ollamechat.domain.datasource.ChatRepository
 import com.kmp.ollamechat.domain.datasource.ModelsRepository
 import com.kmp.ollamechat.storages.datasource.ChatDataSourceDb
 import com.kmp.ollamechat.storages.datasource.ModelsDataSourceDb
-import com.kmp.ollamechat.storages.settings.Settings
+import com.kmp.aichatkit.Settings
 import org.koin.dsl.module
 
 val storageModule = module {

@@ -3,7 +3,7 @@ package com.kmp.ollamechat.network.client
 import com.kmp.ollamechat.domain.model.OllamaMessage
 import com.kmp.ollamechat.domain.model.StreamChatEvent
 import com.kmp.ollamechat.network.client.mapper.toChatMessageDtoList
-import com.kmp.ollamechat.network.client.model.OllamaChatChunk
+import com.kmp.ollamechat.network.datasource.model.OllamaChatChunk
 import com.kmp.ollamechat.network.datasource.model.OllamaChatRequest
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.ResponseException

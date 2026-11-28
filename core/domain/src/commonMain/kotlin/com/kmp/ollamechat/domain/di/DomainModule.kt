@@ -7,6 +7,7 @@ import com.kmp.ollamechat.domain.usecase.LocalDbUseCase
 import com.kmp.ollamechat.domain.strategy.OllamaChatStrategy
 import com.kmp.ollamechat.domain.usecase.OllamaModelsUseCase
 import com.kmp.ollamechat.domain.usecase.ChatStreamUseCase
+import com.kmp.ollamechat.domain.usecase.SettingsUseCase
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
@@ -36,7 +37,7 @@ val domainModule = module {
         CloudRuChatStrategy(get())
     }
 
-    single {
+    single<ChatStreamUseCase> {
         ChatStreamUseCase(
             strategies = mapOf(
                 AiSource.Ollama to get<ChatStrategy>(named(AiSource.Ollama)),
@@ -44,5 +45,6 @@ val domainModule = module {
             )
         )
     }
-}
 
+    single<SettingsUseCase> { SettingsUseCase() }
+}

@@ -3,7 +3,7 @@ package com.kmp.ollamechat.chat
 import com.kmp.ollamechat.domain.model.ChatRole
 import com.kmp.ollamechat.domain.model.OllamaMessage
 import com.kmp.ollamechat.domain.usecase.LocalDbUseCase
-import com.kmp.ollamechat.storages.settings.Settings
+import com.kmp.aichatkit.Settings
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow

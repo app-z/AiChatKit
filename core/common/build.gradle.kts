@@ -23,6 +23,7 @@ kotlin {
             implementation(libs.timber)
             implementation(libs.ktor.serialization.kotlinx.json)
             implementation(libs.kotlinx.serialization.core)
+            implementation(libs.filekit.core)
         }
         androidMain.dependencies {
             implementation(libs.timber)
