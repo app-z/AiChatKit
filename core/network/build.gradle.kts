@@ -1,12 +1,12 @@
 import com.codingfeline.buildkonfig.compiler.FieldSpec
 import java.util.Properties
-import kotlin.apply
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidMultiplatformLibrary)
     alias(libs.plugins.kotlinSerialization)
     alias(libs.plugins.buildkonfig)
+    `maven-publish`
 }
 
 kotlin {
@@ -55,7 +55,9 @@ kotlin {
     }
 }
 
-// BuildConfig
+// Build-time configuration. No secrets are required to build or publish the
+// library: CLOUD_RU_API_KEY is optional. When absent it defaults to "" and can
+// be provided at runtime via CloudRuStreamApiClient(apiKey = ...).
 buildkonfig {
     packageName = "com.kmp.aichatkit"
 
@@ -71,7 +73,7 @@ buildkonfig {
         buildConfigField(
             FieldSpec.Type.STRING,
             "CLOUD_RU_API_KEY",
-            localProperties["CLOUD_RU_API_KEY"]?.toString(),
+            localProperties["CLOUD_RU_API_KEY"]?.toString() ?: "",
         )
     }
 }

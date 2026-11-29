@@ -1,5 +1,7 @@
 package com.kmp.aichatkit.network.di
 
+import com.kmp.aichatkit.BuildKonfig
+
 import com.kmp.aichatkit.domain.datasource.CloudRuRepository
 import com.kmp.aichatkit.domain.datasource.OllamaRepository
 import com.kmp.aichatkit.network.client.CloudRuModelClient
@@ -15,9 +17,12 @@ import io.ktor.client.plugins.HttpTimeoutConfig
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
+import org.koin.core.module.Module
 import org.koin.dsl.module
 
-val networkModule = module {
+fun networkModule(
+    cloudRuApiKey: String = BuildKonfig.CLOUD_RU_API_KEY,
+): Module = module {
     single<ServersConfig> { ServersConfig() }
 
     single<HttpClient> {
@@ -59,7 +64,7 @@ val networkModule = module {
 
     single<OllamaModelClient> { OllamaModelClient(get()) }
 
-    single<CloudRuStreamApiClient> { CloudRuStreamApiClient(get(), get()) }
+    single<CloudRuStreamApiClient> { CloudRuStreamApiClient(get(), get(), cloudRuApiKey) }
 
     single<CloudRuRepository> {
         CloudRuDataSource(

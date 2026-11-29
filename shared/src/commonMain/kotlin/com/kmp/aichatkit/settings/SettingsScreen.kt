@@ -1,10 +1,10 @@
 package com.kmp.aichatkit.settings
 
-import aichatkit.shared.generated.resources.Res
-import aichatkit.shared.generated.resources.models
-import aichatkit.shared.generated.resources.settings
-import aichatkit.shared.generated.resources.unknown_error
-import aichatkit.shared.generated.resources.update_models
+import com.kmp.aichatkit.generated.resources.Res
+import com.kmp.aichatkit.generated.resources.models
+import com.kmp.aichatkit.generated.resources.settings
+import com.kmp.aichatkit.generated.resources.unknown_error
+import com.kmp.aichatkit.generated.resources.update_models
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween

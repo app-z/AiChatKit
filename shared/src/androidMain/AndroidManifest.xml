@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Library manifest. Android merges this into any app that depends on :shared,
+    so consumers inherit the network permission required to reach Ollama /
+    Cloud.ru endpoints.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+</manifest>

@@ -1,7 +1,7 @@
 package com.kmp.aichatkit.chat
 
-import aichatkit.shared.generated.resources.Res
-import aichatkit.shared.generated.resources.describe_picture
+import com.kmp.aichatkit.generated.resources.Res
+import com.kmp.aichatkit.generated.resources.describe_picture
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kmp.aichatkit.Logger

@@ -1,7 +1,7 @@
 package com.kmp.aichatkit.home
 
-import aichatkit.shared.generated.resources.Res
-import aichatkit.shared.generated.resources.home
+import com.kmp.aichatkit.generated.resources.Res
+import com.kmp.aichatkit.generated.resources.home
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize

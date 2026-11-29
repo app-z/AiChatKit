@@ -33,17 +33,19 @@ fun App(
     }
 
     KoinApplication(configuration = koinConfiguration {
-        appDeclaration()
+        // Register library modules first, then let the consumer app add or
+        // override definitions via appDeclaration (loaded last wins in Koin).
         modules(
             platformModule,
             viewModelModule,
             shouldRefactorModule,
             commonDatabaseModule,
             domainModule,
-            networkModule,
+            networkModule(),
             storageModule,
             commonModule
         )
+        appDeclaration()
     }) {
         MaterialTheme {
             RootScreen()

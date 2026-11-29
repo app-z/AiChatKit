@@ -1,4 +1,5 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -7,6 +8,7 @@ plugins {
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinSerialization)
     alias(libs.plugins.ksp)
+    `maven-publish`
 }
 
 //composeCompiler {
@@ -14,7 +16,16 @@ plugins {
 //    metricsDestination = layout.buildDirectory.dir("compose_compiler")
 //}
 
+compose.resources {
+    // Stable generated package, independent of `group`.
+    packageOfResClass = "com.kmp.aichatkit.generated.resources"
+    // Library: expose generated Res to consumers.
+    publicResClass = true
+}
+
 kotlin {
+    // Group/version are set in the root build script (com.kmp.aichatkit:shared:1.0.0).
+    val xcframework = XCFramework("Shared")
     listOf(
         iosArm64(),
         iosSimulatorArm64()
@@ -22,6 +33,7 @@ kotlin {
         iosTarget.binaries.framework {
             baseName = "Shared"
             isStatic = true
+            xcframework.add(this)
         }
     }
     android {
