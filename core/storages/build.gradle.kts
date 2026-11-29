@@ -8,7 +8,7 @@ plugins {
 kotlin {
 
     android {
-        namespace = "com.kmp.ollamechat.core.storages"
+        namespace = "com.kmp.aichatkit.core.storages"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
     }

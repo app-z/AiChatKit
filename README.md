@@ -39,7 +39,7 @@ You can build the project using:
 ├── iosApp/              # iOS application
 └── shared/              # Shared Kotlin Multiplatform code
     └── src/
-        └── commonMain/kotlin/com/kmp/ollamechat/
+        └── commonMain/kotlin/com/kmp/aichatkit/
             ├── App.kt            # Main entry point
             ├── chat/              # Chat UI and ViewModels
             ├── di/                # Dependency Injection (Koin)

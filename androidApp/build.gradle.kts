@@ -26,11 +26,11 @@ dependencies {
 }
 
 android {
-    namespace = "com.kmp.ollamechat"
+    namespace = "com.kmp.aichatkit"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.kmp.ollamechat"
+        applicationId = "com.kmp.aichatkit"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1

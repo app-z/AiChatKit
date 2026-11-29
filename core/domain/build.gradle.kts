@@ -10,7 +10,7 @@ plugins {
 kotlin {
 
     android {
-        namespace = "com.kmp.ollamechat.core.domain"
+        namespace = "com.kmp.aichatkit.core.domain"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
     }
@@ -25,7 +25,6 @@ kotlin {
             commonMain.dependencies {
 
                 implementation(libs.koin.core)
-                implementation(libs.timber)
 
                 implementation(libs.ktor.serialization.kotlinx.json)
                 implementation(libs.kotlinx.serialization.core)

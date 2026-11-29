@@ -25,7 +25,7 @@ kotlin {
         }
     }
     android {
-        namespace = "com.kmp.ollamechat.shared"
+        namespace = "com.kmp.aichatkit.shared"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
         compilerOptions {
