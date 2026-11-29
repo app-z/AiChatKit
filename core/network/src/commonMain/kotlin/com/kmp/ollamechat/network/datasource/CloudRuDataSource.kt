@@ -6,9 +6,9 @@ import com.kmp.ollamechat.domain.model.ChatRequestMessage
 import com.kmp.ollamechat.domain.model.AiModelInfo
 import com.kmp.ollamechat.domain.model.AiSource
 import com.kmp.ollamechat.domain.model.StreamChatEvent
-import com.kmp.ollamechat.network.client.CLOUD_RU_CHAT_BASE_URL
 import com.kmp.ollamechat.network.client.CloudRuModelClient
 import com.kmp.ollamechat.network.client.CloudRuStreamApiClient
+import com.kmp.ollamechat.network.client.ServersConfig
 import com.kmp.ollamechat.network.datasource.model.CloudRuChatMessageDto
 import com.kmp.ollamechat.network.datasource.model.CloudRuChatRequestDto
 import kotlinx.coroutines.flow.Flow
@@ -22,6 +22,7 @@ import kotlin.Long
 class CloudRuDataSource(
     private val cloudRuStreamApiClient: CloudRuStreamApiClient,
     private val cloudRuModelClient: CloudRuModelClient,
+    private val serversConfig: ServersConfig,
     private val dispatchers: AppDispatchers
 ) : CloudRuRepository {
     override fun sendPrompt(
@@ -45,7 +46,7 @@ class CloudRuDataSource(
     override suspend fun getModels(): Result<List<AiModelInfo>> {
         return withContext(dispatchers.io) {
             cloudRuModelClient.getModelsTag(
-                CLOUD_RU_CHAT_BASE_URL
+                serverUrl = serversConfig.getCloudRuServerUrl()
             ).map { modelDtos ->
                 modelDtos.map { modelDto ->
                     AiModelInfo(

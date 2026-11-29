@@ -27,7 +27,7 @@ fun ChatScreen(
     // TODO: Make one state
     val isStreaming by viewModel.isStreaming.collectAsStateWithLifecycle()
     val messages by viewModel.messagesFlow.collectAsStateWithLifecycle()
-    val title by viewModel.modelNameFlow.collectAsStateWithLifecycle()
+    val title by viewModel.titleNameFlow.collectAsStateWithLifecycle()
 
 
     Scaffold(

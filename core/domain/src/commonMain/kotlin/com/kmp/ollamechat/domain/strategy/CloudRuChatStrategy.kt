@@ -17,7 +17,7 @@ class CloudRuChatStrategy(
     ): Flow<StreamChatEvent> {
 
         return cloudRuRepository.sendPrompt(
-            modelName = "GigaChat/GigaChat-2-Max",
+            modelName = modelName,
             chatRequestMessages = listOf(
                 ChatRequestMessage(
                     role = role,

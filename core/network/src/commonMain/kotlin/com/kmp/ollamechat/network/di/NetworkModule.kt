@@ -5,7 +5,7 @@ import com.kmp.ollamechat.domain.datasource.OllamaRepository
 import com.kmp.ollamechat.network.client.CloudRuModelClient
 import com.kmp.ollamechat.network.client.CloudRuStreamApiClient
 import com.kmp.ollamechat.network.client.OllamaModelClient
-import com.kmp.ollamechat.network.client.OllamaServerConfig
+import com.kmp.ollamechat.network.client.ServersConfig
 import com.kmp.ollamechat.network.client.StreamOllamaClient
 import com.kmp.ollamechat.network.datasource.CloudRuDataSource
 import com.kmp.ollamechat.network.datasource.OllamaDataSource
@@ -18,7 +18,7 @@ import kotlinx.serialization.json.Json
 import org.koin.dsl.module
 
 val networkModule = module {
-    single<OllamaServerConfig> { OllamaServerConfig() }
+    single<ServersConfig> { ServersConfig() }
 
     single<HttpClient> {
         HttpClient {
@@ -44,7 +44,7 @@ val networkModule = module {
         Json { ignoreUnknownKeys = true; isLenient = true }
     }
 
-    single<OllamaServerConfig> { OllamaServerConfig() }
+    single<ServersConfig> { ServersConfig() }
 
     single<OllamaRepository> {
         OllamaDataSource(
@@ -59,10 +59,11 @@ val networkModule = module {
 
     single<OllamaModelClient> { OllamaModelClient(get()) }
 
-    single<CloudRuStreamApiClient> { CloudRuStreamApiClient(get()) }
+    single<CloudRuStreamApiClient> { CloudRuStreamApiClient(get(), get()) }
 
     single<CloudRuRepository> {
         CloudRuDataSource(
+            get(),
             get(),
             get(),
             get()
@@ -71,6 +72,7 @@ val networkModule = module {
 
     single<CloudRuDataSource> {
         CloudRuDataSource(
+            get(),
             get(),
             get(),
             get()

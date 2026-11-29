@@ -95,9 +95,9 @@ fun MessageBubble(
                     )
                 }
 
-                if (message.content.isEmpty() && message.thinking.isNullOrEmpty()) {
-                    TypingIndicator()
-                }
+//                if (message.content.isEmpty() && message.thinking.isNullOrEmpty()) {
+//                    TypingIndicator()
+//                }
 
                 message.imageFile?.let { file ->
                     Spacer(Modifier.height(6.dp))

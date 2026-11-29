@@ -43,8 +43,8 @@ class ChatViewModel(
     private val _isStreaming = MutableStateFlow(false)
     val isStreaming: StateFlow<Boolean> = _isStreaming.asStateFlow()
 
-    private val _modelNameFlow = MutableStateFlow("Chat")
-    val modelNameFlow = _modelNameFlow.asStateFlow()
+    private val _titleNameFlow = MutableStateFlow("Chat")
+    val titleNameFlow = _titleNameFlow.asStateFlow()
 
     private val _isSpeaking = MutableStateFlow(false)
     private var streamJob: Job? = null
@@ -87,7 +87,7 @@ class ChatViewModel(
     init {
         viewModelScope.launch {
             localDbUseCase.getSelectedModel()?.let { model ->
-                _modelNameFlow.emit(
+                _titleNameFlow.emit(
                     "${settingsUseCase.getCurrentAiSource()} : ${model.name}"
                 )
             }
@@ -130,12 +130,17 @@ class ChatViewModel(
         file: PlatformFile?
     ) {
 
+        if(localDbUseCase.getSelectedModel()?.model.isNullOrEmpty()) {
+            // TODO: Show Error!!!
+            return
+        }
+
         try {
             chatStreamUseCase.sendPrompt(
                 aiSource = settingsUseCase.getCurrentAiSource(),
                 role = ChatRole.USER,
                 content = prompt,
-                modelName = modelNameFlow.value,
+                modelName = localDbUseCase.getSelectedModel()?.model!!,
                 imageBytes = file?.prepareImageForOllama()
             ).collect { event ->
                 when (event) {
