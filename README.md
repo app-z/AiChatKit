@@ -202,8 +202,7 @@ Drag `Shared.xcframework` into your Xcode target (or add it via SwiftPM
 │   ├── network/            # Ktor clients + DTOs + networkModule
 │   └── storages/           # Room KMP + storageModule
 ├── androidApp/             # ▶ Android connection EXAMPLE app
-├── iosApp/                 # ▶ iOS connection EXAMPLE app (SwiftUI)
-└── sampleApp/              # (untracked local draft Android app; not wired in)
+└── iosApp/                 # ▶ iOS connection EXAMPLE app (SwiftUI)
 ```
 
 Architecture rules: see [`.opencode/AGENTS.md`](.opencode/AGENTS.md).
