@@ -29,8 +29,8 @@ class OllamaModelsUseCaseTest {
     @Test
     fun `getOllamaModels returns models from repository`() = runTest {
         val expectedModels = listOf(
-            AiModelInfo(name = "Model 1", model = "model1", size = 100L, digest = "d1", modifiedAt = "2023-01-01"),
-            AiModelInfo(name = "Model 2", model = "model2", size = 200L, digest = "d2", modifiedAt = "2023-01-02")
+            AiModelInfo(aiSource = AiSource.Ollama, name = "Model 1", model = "model1", size = 100L, digest = "d1", modifiedAt = "2023-01-01"),
+            AiModelInfo(aiSource = AiSource.Ollama, name = "Model 2", model = "model2", size = 200L, digest = "d2", modifiedAt = "2023-01-02")
         )
         fakeOllamaRepository.models = expectedModels
 
@@ -42,7 +42,7 @@ class OllamaModelsUseCaseTest {
     @Test
     fun `getCloudRuModels returns models from repository`() = runTest {
         val expectedModels = listOf(
-            AiModelInfo(name = "Cloud Model 1", model = "cloud1", size = 150L, digest = "c1", modifiedAt = "2023-01-03"),
+            AiModelInfo(aiSource = AiSource.CloudRu, name = "Cloud Model 1", model = "cloud1", size = 150L, digest = "c1", modifiedAt = "2023-01-03"),
         )
         fakeCloudRuRepository.models = expectedModels
 

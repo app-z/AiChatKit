@@ -29,7 +29,6 @@ class SettingsViewModel(
 
         _selectedAiSource.value = settingsUseCase.getCurrentAiSource()
 
-
         viewModelScope.launch {
 
             if (localDbUseCase.getModelList(selectedAiSource.value).isEmpty()) {
@@ -37,6 +36,7 @@ class SettingsViewModel(
             }
 
             localDbUseCase.observeModelList().collect { aiModels ->
+                Logger.d(aiModels.joinToString(separator = "\n") { it.name })
                 val currentModels = aiModels.filter { it.aiSource == selectedAiSource.value }
                 _ollamaModelsTagFlow.emit(UiState.Success(currentModels))
 
