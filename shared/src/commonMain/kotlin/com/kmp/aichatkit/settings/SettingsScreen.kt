@@ -8,47 +8,72 @@ import aichatkit.shared.generated.resources.update_models
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kmp.aichatkit.domain.model.AiModelInfo
 import com.kmp.aichatkit.domain.model.AiSource
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-import androidx.compose.material3.SelectableDropdownMenuItem
-import androidx.compose.material3.MenuDefaults
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun SettingsRoute(
+    viewModel: SettingsViewModel,
+    onBack: () -> Unit
+) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+
+    SettingsScreen(
+        state = state,
+        effects = viewModel.effects,
+        onBack = onBack,
+        onBackClicked = viewModel::onBackClicked,
+        onRequestOllamaModels = viewModel::requestOllamaModels,
+        onModelUpdateClick = viewModel::onModelUpdateClick,
+        onSourceSelected = viewModel::setSelectedAiSource
+    )
+}
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun SettingsScreen(
-    viewModel: SettingsViewModel,
-    onBack: () -> Unit
+    state: SettingsState,
+    effects: Flow<SettingsEffect> = emptyFlow(),
+    onBack: () -> Unit = {},
+    onBackClicked: () -> Unit = {},
+    onRequestOllamaModels: (AiSource) -> Unit = {},
+    onModelUpdateClick: (AiModelInfo) -> Unit = {},
+    onSourceSelected: (AiSource) -> Unit = {}
 ) {
-
-    val state by viewModel.ollamaModelsTagFlow.collectAsStateWithLifecycle()
-    val selectedSource by viewModel.selectedAiSource.collectAsStateWithLifecycle()
+    val selectedSource = state.selectedAiSource
+    val modelsState = state.uiState
 
     val listState = rememberLazyListState()
 
@@ -60,15 +85,18 @@ fun SettingsScreen(
 
     val aiSources = listOf(AiSource.Ollama, AiSource.CloudRu)
 
-    LaunchedEffect(state) {
-        val errorState = state as? UiState.Error ?: return@LaunchedEffect
-        snackbarHostState.showSnackbar(
-            message = errorState.ex.message ?: unknownError,
-            duration = SnackbarDuration.Long
-        )
+    LaunchedEffect(Unit) {
+        effects.collect { effect ->
+            when (effect) {
+                SettingsEffect.NavigateBack -> onBack()
 
-        if (state is UiState.Loading) {
-            listState.scrollToItem(0)
+                is SettingsEffect.ShowSnackbar -> launch {
+                    snackbarHostState.showSnackbar(
+                        message = effect.message ?: unknownError,
+                        duration = SnackbarDuration.Long
+                    )
+                }
+            }
         }
     }
 
@@ -77,7 +105,7 @@ fun SettingsScreen(
             TopAppBar(
                 title = { Text(stringResource(Res.string.settings)) },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = onBackClicked) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Back"
@@ -89,11 +117,9 @@ fun SettingsScreen(
         bottomBar = {
             BottomAppBar {
                 Button(
-                    modifier = Modifier.fillMaxWidth(),
-                    onClick = {
-                        viewModel.requestOllamaModels(selectedSource)
-
-                    }) {
+                    modifier = Modifier.fillMaxWidth().padding(12.dp),
+                    onClick = { onRequestOllamaModels(selectedSource) }
+                ) {
                     Text(text = stringResource(Res.string.update_models))
                 }
             }
@@ -116,36 +142,57 @@ fun SettingsScreen(
                     .fillMaxSize()
                     .padding(16.dp)
             ) {
-                Box {
-                    Button(onClick = { isDropdownExpanded = true }) {
-                        Text(text = selectedSource.displayName, modifier = Modifier.padding(4.dp))
+                Box(modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        modifier = Modifier.padding(start = 12.dp, top = 12.dp, bottom = 8.dp),
+                        text = stringResource(Res.string.models),
+                        style = MaterialTheme.typography.titleMedium
+                    )
+
+                    Button(
+                        modifier = Modifier.align(Alignment.CenterEnd),
+                        onClick = { isDropdownExpanded = true }) {
+                        Text(
+                            text = selectedSource.displayName,
+                            modifier = Modifier.padding(4.dp)
+                        )
                     }
 
-                    DropdownMenu(
+                    DropdownMenuPopup(
                         expanded = isDropdownExpanded,
                         onDismissRequest = { isDropdownExpanded = false },
-                        modifier = Modifier.widthIn(max = 300.dp)
+                        modifier = Modifier.widthIn(max = 300.dp),
+                        popupPositionProvider = MenuDefaults.rememberDropdownMenuPopupPositionProvider(
+                            MenuAnchorPosition.End
+                        )
                     ) {
-                        aiSources.forEachIndexed { index, source ->
-                            SelectableDropdownMenuItem(
-                                selected = selectedSource == source,
-                                onClick = {
-                                    viewModel.setSelectedAiSource(source)
-                                    isDropdownExpanded = false
-                                    viewModel.requestOllamaModels(source)
-                                },
-                                text = { Text(source.displayName) },
-                                shapes = MenuDefaults.itemShape(
-                                    index,
-                                    aiSources.size
+                        DropdownMenuGroup(shapes = MenuDefaults.groupShapes()) {
+                            aiSources.forEachIndexed { index, source ->
+                                SelectableDropdownMenuItem(
+                                    modifier = Modifier,
+                                    selected = selectedSource == source,
+                                    onClick = {
+                                        onSourceSelected(source)
+                                        isDropdownExpanded = false
+                                        onRequestOllamaModels(source)
+                                    },
+                                    text = { Text(source.displayName) },
+                                    shapes = MenuDefaults.itemShape(
+                                        index,
+                                        aiSources.size
+                                    )
                                 )
-                            )
+                            }
                         }
                     }
                 }
 
-                when (state) {
+                when (modelsState) {
                     UiState.Loading -> {
+                        LaunchedEffect(Unit) {
+                            listState.scrollToItem(0)
+                        }
+
                         ProgressIndicator()
                     }
 
@@ -156,12 +203,14 @@ fun SettingsScreen(
                             verticalArrangement = Arrangement.Center
                         ) {
                             Text(
-                                text = (state as UiState.Error).ex.message ?: unknownError,
+                                text = modelsState.ex.message ?: unknownError,
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.error
                             )
-                            Spacer(Modifier.padding(8.dp))
-                            Button(onClick = { viewModel.requestOllamaModels(selectedSource) }) {
+                            Button(
+                                modifier = Modifier.padding(top = 8.dp),
+                                onClick = { onRequestOllamaModels(selectedSource) }
+                            ) {
                                 Text(stringResource(Res.string.update_models))
                             }
                         }
@@ -169,11 +218,10 @@ fun SettingsScreen(
 
                     is UiState.Success -> {
                         ModelListScreen(
-                            (state as UiState.Success).aiModelInfo,
+                            modelsState.aiModelInfo,
                             listState,
-                            onModelClick = { model ->
-                                viewModel.onModelUpdateClick(model)
-                            })
+                            onModelClick = onModelUpdateClick
+                        )
                     }
                 }
             }
@@ -190,21 +238,25 @@ fun ModelListScreen(
     onModelClick: (model: AiModelInfo) -> Unit
 ) {
 
-    Column {
-//        Text(
-//            modifier = Modifier.padding(start = 24.dp, top = 12.dp),
-//            text = stringResource(Res.string.models)
-//        )
+    Column(modifier = Modifier.fillMaxSize()) {
+
+        val shape = RoundedCornerShape(16.dp)
 
         LazyColumn(
-            modifier = Modifier.padding(12.dp),
+            modifier = Modifier
+                .padding(top = 12.dp)
+                .clip(shape)
+                .border(
+                    width = 1.dp,
+                    color = MaterialTheme.colorScheme.outline,
+                    shape = shape
+                ),
             state = listState
         ) {
             items(
                 items = itemsModels,
                 key = { model -> model.name }
             ) { model ->
-                // ??? habr.com/ru/companies/otus/articles/1049282/
                 val onClick = remember(model, onModelClick) { { onModelClick(model) } }
                 ModelItem(
                     model = model,
@@ -241,12 +293,12 @@ fun ModelItem(
             modifier = Modifier.weight(1f)
         )
 
-        Spacer(Modifier.width(12.dp))
-
         Checkbox(
             checked = model.isSelected,
             onCheckedChange = null,
-            modifier = Modifier.size(24.dp)
+            modifier = Modifier
+                .padding(start = 12.dp)
+                .size(24.dp)
         )
     }
 }
@@ -260,6 +312,44 @@ fun ProgressIndicator() {
     ) {
         LoadingIndicator()
     }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+@Preview
+fun SettingsScreenPreview() {
+    SettingsScreen(
+        state = SettingsState(
+            uiState = UiState.Success(
+                listOf(
+                    AiModelInfo(
+                        aiSource = AiSource.Ollama,
+                        name = "llama3.1",
+                        model = "llama3.1",
+                        size = 100,
+                        digest = "ddd",
+                        modifiedAt = "",
+                        isSelected = true
+                    ),
+                    AiModelInfo(
+                        aiSource = AiSource.Ollama,
+                        name = "qwen2.5",
+                        model = "qwen2.5",
+                        size = 1000,
+                        digest = "aaa",
+                        modifiedAt = "",
+                        isSelected = false
+                    )
+                )
+            ),
+            selectedAiSource = AiSource.Ollama
+        ),
+        onBack = {},
+        onBackClicked = {},
+        onRequestOllamaModels = {},
+        onModelUpdateClick = {},
+        onSourceSelected = {}
+    )
 }
 
 @Composable

@@ -18,15 +18,16 @@ import io.github.vinceglb.filekit.PlatformFile
 import io.github.vinceglb.filekit.readBytes
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
@@ -41,10 +42,11 @@ class ChatViewModel(
     private val textSpeaker: TextSpeaker,
 ) : ViewModel() {
     private val _isStreaming = MutableStateFlow(false)
-    val isStreaming: StateFlow<Boolean> = _isStreaming.asStateFlow()
 
     private val _titleNameFlow = MutableStateFlow("Chat")
-    val titleNameFlow = _titleNameFlow.asStateFlow()
+
+    private val _effects = Channel<ChatEffect>(Channel.BUFFERED)
+    val effects = _effects.receiveAsFlow()
 
     private val _isSpeaking = MutableStateFlow(false)
     private var streamJob: Job? = null
@@ -62,7 +64,7 @@ class ChatViewModel(
             }
         }
 
-    val messagesFlow: StateFlow<List<ChatMessageUi>> = combine(
+    private val messagesFlow: StateFlow<List<ChatMessageUi>> = combine(
         dbMessagesFlow
             .conflate(),
         messageUpdateStrategy.currentMessage
@@ -82,6 +84,22 @@ class ChatViewModel(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = emptyList()
+    )
+
+    val state: StateFlow<ChatUiState> = combine(
+        _isStreaming,
+        messagesFlow,
+        _titleNameFlow
+    ) { isStreaming, messages, title ->
+        ChatUiState(
+            isStreaming = isStreaming,
+            messages = messages,
+            title = title
+        )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = ChatUiState(title = _titleNameFlow.value)
     )
 
     init {
@@ -189,6 +207,10 @@ class ChatViewModel(
 
     fun stop() {
         streamJob?.cancel()
+    }
+
+    fun onBackClicked() {
+        _effects.trySend(ChatEffect.NavigateBack)
     }
 
     override fun onCleared() {

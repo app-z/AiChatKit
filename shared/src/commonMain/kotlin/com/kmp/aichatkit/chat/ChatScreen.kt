@@ -9,6 +9,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
@@ -24,11 +25,15 @@ fun ChatScreen(
     modifier: Modifier = Modifier
 ) {
 
-    // TODO: Make one state
-    val isStreaming by viewModel.isStreaming.collectAsStateWithLifecycle()
-    val messages by viewModel.messagesFlow.collectAsStateWithLifecycle()
-    val title by viewModel.titleNameFlow.collectAsStateWithLifecycle()
+    val state by viewModel.state.collectAsStateWithLifecycle()
 
+    LaunchedEffect(Unit) {
+        viewModel.effects.collect { effect ->
+            when (effect) {
+                ChatEffect.NavigateBack -> onBack()
+            }
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -37,10 +42,10 @@ fun ChatScreen(
                     Text(modifier = Modifier.fillMaxWidth(),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        text = title)
+                        text = state.title)
                 },
                 navigationIcon = {
-                    IconButton(onClick = { onBack() }) {
+                    IconButton(onClick = { viewModel.onBackClicked() }) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Back"
@@ -51,8 +56,8 @@ fun ChatScreen(
         }
     ) {
         ChatScreenContent(
-            messages = messages,
-            isStreaming = isStreaming,
+            messages = state.messages,
+            isStreaming = state.isStreaming,
             onSend = viewModel::send,
             onStop = viewModel::stop,
             onSpeak = viewModel::speak,

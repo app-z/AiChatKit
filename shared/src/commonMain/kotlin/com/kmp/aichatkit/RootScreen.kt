@@ -18,7 +18,7 @@ import com.kmp.aichatkit.navigation.ChatRoute
 import com.kmp.aichatkit.navigation.HomeRoute
 import com.kmp.aichatkit.navigation.Route
 import com.kmp.aichatkit.navigation.SettingsRoute
-import com.kmp.aichatkit.settings.SettingsScreen
+import com.kmp.aichatkit.settings.SettingsRoute
 import com.kmp.aichatkit.settings.SettingsViewModel
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
@@ -62,7 +62,7 @@ fun RootScreen() {
 
                 entry<SettingsRoute> {
                     val vm: SettingsViewModel = koinViewModel()
-                    SettingsScreen(
+                    SettingsRoute(
                         viewModel = vm,
                         onBack = {
                             if (backStack.size > 1) {
