@@ -197,12 +197,16 @@ class ChatViewModel(
     }
 
     fun speak(tts: String) {
-        _isSpeaking.value = !_isSpeaking.value
         if (_isSpeaking.value) {
-            textSpeaker.speak(tts)
-        } else {
             textSpeaker.stop()
+            _isSpeaking.value = false
+            return
         }
+
+        if (tts.isBlank()) return
+
+        textSpeaker.speak(tts)
+        _isSpeaking.value = true
     }
 
     fun stop() {

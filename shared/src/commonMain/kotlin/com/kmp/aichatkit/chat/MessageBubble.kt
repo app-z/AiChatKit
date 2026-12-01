@@ -115,8 +115,12 @@ fun MessageBubble(
                 if (!isUser && message.content.isNotEmpty() && !isStreaming) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         IconButton(
-                            onClick = remember(message.id) { { onSpeak(message.content) } },
-                            modifier = Modifier.size(28.dp)
+                            onClick = remember(message) {
+                                {
+                                    onSpeak(message.content)
+                                }
+                            },
+                            modifier = Modifier.size(32.dp)
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.VolumeUp,
